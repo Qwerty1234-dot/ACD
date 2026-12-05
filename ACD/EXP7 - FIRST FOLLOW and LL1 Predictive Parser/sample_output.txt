@@ -1,0 +1,47 @@
+=== Input: id+id
+Grammar:
+  E -> T E'
+  E' -> + T E'
+  E' -> eps
+  T -> id
+
+FIRST sets:
+  FIRST(E) = { id }
+  FIRST(E') = { +, eps }
+  FIRST(T) = { id }
+
+FOLLOW sets:
+  FOLLOW(E) = { $ }
+  FOLLOW(E') = { $ }
+  FOLLOW(T) = { +, $ }
+
+LL(1) parsing table (grammar is LL(1)):
+        id            +             $             
+  E     E->TE'                                    
+  E'                  E'->+TE'      E'->eps       
+  T     T->id                                     
+
+Enter input string (example: id+id): 
+STACK              INPUT          ACTION
+E$                 id+id$         E -> T E' 
+TE'$               id+id$         T -> id 
+idE'$              id+id$         match id
+E'$                +id$           E' -> + T E' 
++TE'$              +id$           match +
+TE'$               id$            T -> id 
+idE'$              id$            match id
+E'$                $              E' -> eps
+$                  $              accept
+
+String Accepted.
+
+=== Input: id++id
+STACK              INPUT          ACTION
+E$                 id++id$        E -> T E' 
+TE'$               id++id$        T -> id 
+idE'$              id++id$        match id
+E'$                ++id$          E' -> + T E' 
++TE'$              ++id$          match +
+TE'$               +id$           error: no rule for T on +
+
+String Rejected.

@@ -1,0 +1,34 @@
+--- Input: int marks = 100;
+Enter source code (end input with an empty line):
+
+Lexeme         : Token
+--------------------------------
+int            : Keyword
+marks          : Identifier
+=              : Operator
+100            : Literal (integer)
+;              : Special Symbol
+
+--- Input: if(total>=50)
+Enter source code (end input with an empty line):
+
+Lexeme         : Token
+--------------------------------
+if             : Keyword
+(              : Special Symbol
+total          : Identifier
+>=             : Operator
+50             : Literal (integer)
+)              : Special Symbol
+
+--- Input: ALLOW user1; DENY guest;
+Enter source code (end input with an empty line):
+
+Lexeme         : Token
+--------------------------------
+ALLOW          : Keyword
+user1          : Identifier
+;              : Special Symbol
+DENY           : Keyword
+guest          : Identifier
+;              : Special Symbol

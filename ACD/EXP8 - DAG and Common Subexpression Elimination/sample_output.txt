@@ -1,0 +1,42 @@
+=== Sample 1
+Enter number of statements: Enter Expression 1 (Example: a=b+c): Enter Expression 2 (Example: a=b+c): Enter Expression 3 (Example: a=b+c): 
+Original Code:
+  a=b+c
+  d=b+c
+  e=a*d
+
+DAG nodes:
+  N1 : leaf  b
+  N2 : leaf  c
+  N3 : (+)  left=N1  right=N2   labels: a d
+  N4 : (*)  left=N3  right=N3   labels: e
+
+Common Sub-expression Found:
+  b+c  (computed once in N3, used 2 times)
+
+Optimized Intermediate Code:
+  t1 = b+c
+  a = t1
+  d = t1
+  e = a*d
+
+=== Sample 2
+Enter number of statements: Enter Expression 1 (Example: a=b+c): Enter Expression 2 (Example: a=b+c): Enter Expression 3 (Example: a=b+c): 
+Original Code:
+  a=x+y
+  b=x-y
+  c=a*b
+
+DAG nodes:
+  N1 : leaf  x
+  N2 : leaf  y
+  N3 : (+)  left=N1  right=N2   labels: a
+  N4 : (-)  left=N1  right=N2   labels: b
+  N5 : (*)  left=N3  right=N4   labels: c
+
+No Common Sub-expression Found.
+
+Optimized Intermediate Code:
+  a = x+y
+  b = x-y
+  c = a*b
